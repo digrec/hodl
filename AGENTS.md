@@ -16,10 +16,10 @@ Welcome AI Coding Agent! This handbook defines technical instructions, architect
 
 - **Build System**: Standalone JetBrains Kotlin Toolchain CLI (`kotlin` / `project.yaml` / `module.yaml`, Amper-powered).
 - **Language & Runtime**: Kotlin (JDK 21 toolchain for compilation and Desktop Hot Reload).
-- **Target SDKs**: Android compile/target `37`, min `24`; iOS `iosSimulatorArm64` / `iosArm64`.
+- **Target SDKs**: Android `compileSdk` is intentionally omitted from `module.yaml` so Kotlin Toolchain supplies its default SDK matching bundled Compose/AndroidX AARs (only `targetSdk` and `minSdk` are pinned); iOS `iosSimulatorArm64` / `iosArm64`.
 - **UI & Navigation**: Compose Multiplatform with `navigation-compose`.
 - **DI & Database**: Koin (`koin-compose-viewmodel`) and Room KMP (`sqlite-bundled`).
-- **Dependencies**: Centralized in root [`libs.versions.toml`](libs.versions.toml) catalog and referenced via `$libs.<name>`.
+- **Dependencies**: Centralized in root [`libs.versions.toml`](libs.versions.toml) catalog and referenced via `$libs.<name>`. Note: `material-icons-extended` tracks its own upstream version independently of `composeMultiplatform`.
 - **Code Formatter**: `ktfmt` (`kotlinLangStyle`, 4-space indents; `brew install ktfmt`, run via `./scripts/ktfmt.sh`).
 
 ---
@@ -88,7 +88,7 @@ Unit tests live in `shared/test/` (common) and `shared/test@jvm/` (JVM migration
 ## 6. IDE Integration & Tooling Guidelines
 
 - **Kotlin Toolchain CLI Priority**: Always use `./kotlin` (`build`, `test`, `run`, `clean`). Never invoke Gradle or raw compiler binaries directly.
-- **Android CLI Tooling**: When managing virtual devices (AVDs), emulators, or SDK components, ALWAYS use the installed `android` CLI (`android virtual-device ...`, `android sdk ...`) instead of raw SDK binaries (`emulator`, `adb`, `sdkmanager`).
+- **Android CLI Tooling & Existing AVDs**: Use `android` CLI (`android emulator`, `android sdk`, `android layout`, `android input`) instead of raw SDK binaries (`emulator`, `adb`, `sdkmanager`). Never run bare `./kotlin run -m androidApp` (it may download a system image and create a duplicate AVD); start an existing AVD via `android emulator start <avd>` and pass `-d <serial>` (`./kotlin run -m androidApp -d <serial>`).
 - **IDE MCP Integration**: When active, prefer IDE tools (`open_file_in_editor`, `get_file_problems`) for navigation and compiler diagnostics.
 - **Compose Hot Reload**: Run Desktop directly with `./kotlin run -m desktopApp`. AI agents can inspect live UI state using `./kotlin compose-hot-reload-mcp-server`.
 
@@ -119,11 +119,11 @@ Before declaring tasks complete, agents MUST run the verification pipeline:
 ./kotlin test                       # Run shared unit & migration tests
 
 # Application Launch & Dev Commands:
-./kotlin run -m desktopApp          # Desktop app (with Compose Hot Reload)
-./kotlin run -m androidApp          # Android app on connected device/emulator
-./kotlin run -m iosApp -p iosSimulatorArm64 # iOS app on simulator
-./kotlin compose-hot-reload-mcp-server # Compose UI inspection MCP server
-./kotlin clean                      # Clean build output and caches
+./kotlin run -m desktopApp                # Desktop app (with Compose Hot Reload)
+./kotlin run -m androidApp -d <serial>    # Android app on running device/AVD (start AVD via `android emulator start <avd>`)
+./kotlin run -m iosApp -p iosSimulatorArm64 -d <udid> # iOS app on simulator (list UDIDs via `xcrun simctl list devices available`)
+./kotlin compose-hot-reload-mcp-server    # Compose UI inspection MCP server
+./kotlin clean                            # Clean build output (`--shared`, `--all`, `--old` for caches)
 ```
 
 ---
