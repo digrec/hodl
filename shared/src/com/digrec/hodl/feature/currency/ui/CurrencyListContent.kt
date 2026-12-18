@@ -72,8 +72,6 @@ private fun CurrencyListItem(
     modifier: Modifier = Modifier,
 ) {
     ListItem(
-        headlineContent = { Text(currency.name) },
-        supportingContent = { Text(currency.symbol) },
         modifier =
             modifier
                 .padding(horizontal = 16.dp, vertical = 4.dp)
@@ -82,7 +80,10 @@ private fun CurrencyListItem(
                     if (isSelected) Modifier.background(MaterialTheme.colorScheme.primaryContainer)
                     else Modifier
                 ),
-    )
+        supportingContent = { Text(currency.symbol) },
+    ) {
+        Text(currency.name)
+    }
 }
 
 @Preview

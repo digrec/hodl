@@ -6,7 +6,6 @@ settings:
   android:
     namespace: com.digrec.hodl
     applicationId: com.digrec.hodl
-    compileSdk: 37
     minSdk: 24
     targetSdk: 37
     versionCode: 10000

@@ -7,7 +7,6 @@ settings:
     release: 21
   android:
     namespace: com.digrec.hodl.shared
-    compileSdk: 37
     minSdk: 24
   compose:
     enabled: true
