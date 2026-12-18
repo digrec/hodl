@@ -13,7 +13,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-KTFMT_VERSION="0.54"
+KTFMT_VERSION="0.65.1"
 CACHE_DIR="${ROOT_DIR}/.kotlin/tooling"
 JAR_PATH="${CACHE_DIR}/ktfmt-${KTFMT_VERSION}.jar"
 
@@ -50,7 +50,7 @@ if [[ ! -f "$JAR_PATH" ]]; then
     echo "Downloading ktfmt ${KTFMT_VERSION} runner..."
     TMP_JAR="${JAR_PATH}.tmp.$$"
     trap 'rm -f "$TMP_JAR"' EXIT
-    curl -fsSL "https://repo1.maven.org/maven2/com/facebook/ktfmt/${KTFMT_VERSION}/ktfmt-${KTFMT_VERSION}-jar-with-dependencies.jar" -o "$TMP_JAR"
+    curl -fsSL "https://repo1.maven.org/maven2/org/jetbrains/kotlinx/ktfmt/${KTFMT_VERSION}/ktfmt-${KTFMT_VERSION}-with-dependencies.jar" -o "$TMP_JAR"
     mv -f "$TMP_JAR" "$JAR_PATH"
     trap - EXIT
 fi

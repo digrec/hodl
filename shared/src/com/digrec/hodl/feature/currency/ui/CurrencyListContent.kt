@@ -78,7 +78,7 @@ private fun CurrencyListItem(
                 .clickable(onClick = onClick)
                 .then(
                     if (isSelected) Modifier.background(MaterialTheme.colorScheme.primaryContainer)
-                    else Modifier
+                    else Modifier,
                 ),
         supportingContent = { Text(currency.symbol) },
     ) {

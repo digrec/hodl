@@ -31,7 +31,7 @@ class HodlDatabaseMigrationTest {
                 Files.exists(p2.resolve("com.digrec.hodl.core.data.db.HodlDatabase/1.json")) -> p2
                 else ->
                     error(
-                        "Schema file 1.json not found at $p1 or $p2. Working dir: ${Paths.get("").toAbsolutePath()}"
+                        "Schema file 1.json not found at $p1 or $p2. Working dir: ${Paths.get("").toAbsolutePath()}",
                     )
             }
         }
